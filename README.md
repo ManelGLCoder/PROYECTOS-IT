@@ -28,11 +28,18 @@ A continuación se detallan los proyectos y laboratorios técnicos que he desarr
     * **Impacto Clave:** Infraestructura base operativa para alojar máquinas virtuales y contenedores de laboratorio con aislamiento de red, canal comunitario actualizado y ~932 GiB de almacenamiento masivo persistente para backups e ISOs.
     * **Core Stack:** Proxmox VE 9 (KVM/LXC), Debian 13 (Trixie), Linux Bridge (`vmbr0` / `nic0`), `pve-firewall`, Ventoy Dual Multiboot, `parted` / `fstab` (UUID).
 
+##### 🔒 Servicios Internos, Seguridad de Red y Automatización
 
-#### 🛠️ Tecnologías y Competencias Centrales
+* **[04_Despliegue de Servicio de Inferencia Local y Automatización de Backups en Red Segmentada](./proyectos/inferencia-local-backups/README.md)** 
+  * **Descripción:** Implementación práctica de comunicación cliente-servidor entre **Windows 11** (192.168.45.40) y **SteamOS / Arch Linux** (192.168.45.10) dentro de la subred segura 192.168.45.0/24, desplegando un motor de inferencia local bajo demanda (**Ollama**) aislado por reglas de cortafuegos bidireccionales y respaldado mediante copias de seguridad automatizadas hacia **Proxmox VE** (192.168.45.30).
+  * **Impacto Clave:** Aislamiento estricto del puerto TCP 11434 mediante reglas por IP origen/destino, operativa bajo demanda con **0% consumo residual** de GPU/RAM en reposo y respaldo diario automatizado con comprobación previa de socket (TCP 22).
+  * **Core Stack:** Ollama (qwen2.5:7b, qwen2.5-coder:7b, bge-m3), Windows Defender Firewall, iptables, Bash Scripting (/dev/tcp), SSH/SCP, systemd (User Timers), Obsidian (*Smart Composer*).
+
+##### 🛠️ Tecnologías y Competencias Centrales
 
 * **Hardware & Sistemas:** Diagnóstico avanzado de fallos de hardware, mantenimiento preventivo/correctivo, gestión térmica, ensamblaje y auditoría de componentes de servidores/PCs.
-* **Herramientas de Diagnóstico:** HWiNFO64, Cinebench, FurMark, herramientas nativas de administración Windows (msinfo32, Administrador de Tareas).
+* **Redes, Virtualización y Seguridad:** Segmentación de red (192.168.45.0/24), endurecimiento perimetral con cortafuegos (iptables, pve-firewall, Windows Defender Firewall), hipervisores Tipo 1 (**Proxmox VE 9**) y administración Linux/Windows.
+* **Automatización y Herramientas:** Scripting en Bash, programación de tareas nativas con systemd (user timers), transferencias cifradas SSH/SCP, HWiNFO64, Cinebench, FurMark y herramientas nativas de administración.
 * **Seguridad Operativa:** Protocolos de desenergización, mitigación de descargas electrostáticas (ESD) y manejo seguro de compuestos químicos (Alcohol isopropílico al 99.9%).
 
 #### 📫 Contacto
